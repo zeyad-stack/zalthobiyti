@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زياد الثبيتي لتحليل البيانات</title>
+<meta name="description" content="زياد الثبيتي، محلل بيانات وعالم بيانات. لوحات Power BI وأتمتة التقارير وتحليل إحصائي ونماذج تنبؤ."><meta name="claude:search" content="Arabic freelance services landing page for a data analyst: Power BI dashboards, automated reports with Python and SQL, statistical analysis, and predictive models. Shows services, work process, selected projects, FAQ and a copyable contact email and request template. Right-to-left layout with light and dark themes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: RTL landing page. Hero with one clear offer, service grid, 4-step process (a real sequence), proof from past projects, FAQ, contact with a copyable request template. */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --fg:#13211e; --muted:#52615c; --line:#d8dfdb;
+  --accent:#0b7a66; --accent-fg:#ffffff; --chip:#e5eeea; --warm:#b4531a;
+  --display:"Cairo","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1715; --surface:#15231f; --fg:#e7efec; --muted:#9aaba5; --line:#2a3b36; --accent:#3fd0b0; --accent-fg:#06201a; --chip:#1c2e29; --warm:#f0a070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1715; --surface:#15231f; --fg:#e7efec; --muted:#9aaba5; --line:#2a3b36; --accent:#3fd0b0; --accent-fg:#06201a; --chip:#1c2e29; --warm:#f0a070; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.75;
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:1.1rem}
+.brand{font-family:var(--display);font-weight:800}
+.top nav{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.95rem}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--accent)}
+.hero{padding-block:3rem 3rem;border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;font-size:.95rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);line-height:1.3;margin:.4rem 0 1rem;text-wrap:balance}
+.sub{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:0 0 1.6rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:6px;padding:.7rem 1.4rem;background:var(--accent);color:var(--accent-fg);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.creds{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.creds span{background:var(--chip);padding:.3rem .8rem;border-radius:4px;font-size:.9rem}
+.creds b{color:var(--accent)}
+section{padding-block:2.6rem;border-bottom:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:800;font-size:1.7rem;margin:0 0 .4rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0 0 1.6rem;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.3rem;min-width:0}
+.card h3{font-family:var(--display);font-size:1.15rem;margin:0 0 .3rem}
+.card p{margin:0 0 .6rem;color:var(--muted);font-size:.98rem}
+.card ul{margin:0;padding-inline-start:1.1rem;font-size:.95rem}
+.card li{margin-bottom:.2rem}
+.tools{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--accent);direction:ltr;text-align:right;margin-top:.7rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem}
+.steps li::before{content:counter(s);display:inline-flex;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--accent-fg);align-items:center;justify-content:center;font-weight:700;margin-bottom:.5rem}
+.steps b{display:block;font-family:var(--display)}
+.steps span{color:var(--muted);font-size:.95rem}
+.proof .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--warm);line-height:1.2;direction:ltr;text-align:right}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.2rem}
+details+details{margin-top:.7rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6rem 0 0;color:var(--muted)}
+.about{max-width:62ch}
+.contact-box{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:1.4rem}
+.addr{font-family:ui-monospace,Consolas,monospace;direction:ltr;display:inline-block;overflow-wrap:anywhere;user-select:all;font-size:1.05rem}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.2rem}
+pre{white-space:pre-wrap;background:var(--chip);border-radius:6px;padding:1rem;margin:.6rem 0 1rem;font:inherit;font-size:.95rem;overflow-wrap:anywhere}
+footer{padding-top:1.5rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body style="margin:0">
+<div class="wrap" lang="ar" dir="rtl">
+<header class="top">
+  <div class="brand">زياد الثبيتي</div>
+  <nav aria-label="الأقسام"><a href="#services">الخدمات</a><a href="#process">طريقة العمل</a><a href="#work">أعمال</a><a href="#faq">أسئلة</a><a href="#contact">تواصل</a></nav>
+</header>
+
+<div class="hero">
+  <div class="kicker">محلل بيانات وعالم بيانات</div>
+  <h1>أحوّل بياناتك إلى لوحات وتقارير تساعدك على اتخاذ القرار</h1>
+  <p class="sub">لوحات Power BI، وتقارير تعمل تلقائياً، وتحليل إحصائي، ونماذج تنبؤ. أشرح لك النتائج بلغة بسيطة وأسلّمك عملاً جاهزاً للاستخدام.</p>
+  <div class="cta"><a class="btn" href="#contact">اطلب خدمتك</a><a class="btn" href="https://wa.me/966506211295?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B2%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%8A%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA.%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%3A" target="_blank" rel="noopener">راسلني واتساب</a><a class="btn ghost" href="#work">شاهد أعمالي</a></div>
+  <div class="creds">
+    <span>ماجستير علوم البيانات والتحليلات، معدل <b>3.95 / 4.0</b></span>
+    <span><b>الأول</b> على دفعة التخرج</span>
+    <span>شهادات Google وIBM لتحليل البيانات</span>
+    <span>خبرة عملية في شركة عالمية</span>
+  </div>
+</div>
+
+<section id="services">
+  <h2>الخدمات</h2>
+  <p class="intro">اختر ما يناسب مشكلتك. وإن لم تكن متأكداً، صف لي وضعك وأقترح عليك الأنسب.</p>
+  <div class="grid">
+    <div class="card"><h3>لوحات Power BI</h3><p>لوحة تفاعلية تعرض مبيعاتك أو عملاءك أو مصروفاتك في شاشة واحدة.</p>
+      <ul><li>ربط بياناتك من Excel أو قاعدة بيانات</li><li>مؤشرات واضحة ورسوم قابلة للتصفية</li><li>شرح طريقة استخدامها</li></ul><div class="tools">Power BI · DAX · Excel</div></div>
+    <div class="card"><h3>أتمتة التقارير</h3><p>إذا كنت تبني التقرير نفسه كل أسبوع يدوياً، أجعله يتحدث وحده.</p>
+      <ul><li>سكربت Python وSQL يجمع البيانات وينظفها</li><li>تقليل الأخطاء اليدوية</li><li>توثيق بسيط لتشغيله</li></ul><div class="tools">Python · SQL · Pandas</div></div>
+    <div class="card"><h3>تحليل إحصائي واستبيانات</h3><p>تحليل بياناتك البحثية أو استبياناتك مع تفسير النتائج وكتابتها بوضوح.</p>
+      <ul><li>اختبارات الفرضيات وANOVA وChi-Square</li><li>رسوم وجداول جاهزة للتقرير</li><li>شرح ما تعنيه الأرقام</li></ul><div class="tools">Python · R · Statistics</div></div>
+    <div class="card"><h3>نماذج التنبؤ</h3><p>توقع المبيعات أو الطلب أو سلوك العملاء بنموذج مناسب لحجم بياناتك.</p>
+      <ul><li>مقارنة أكثر من خوارزمية</li><li>تقييم الدقة بشفافية</li><li>شرح أسباب توقعات النموذج</li></ul><div class="tools">Scikit-Learn · SHAP · Forecasting</div></div>
+  </div>
+</section>
+
+<section id="process">
+  <h2>كيف نعمل معاً</h2>
+  <p class="intro">خطوات واضحة حتى تعرف ماذا يحدث ومتى.</p>
+  <ol class="steps">
+    <li><b>نتفق على المطلوب</b><span>تصف لي المشكلة وأكتب لك ملخصاً مكتوباً بما سأسلمه.</span></li>
+    <li><b>أستلم بياناتك</b><span>أتحقق من جودتها وأخبرك بأي نقص قبل البدء.</span></li>
+    <li><b>نسخة أولى</b><span>ترى النتيجة مبكراً وتعطيني ملاحظاتك.</span></li>
+    <li><b>التعديل والتسليم</b><span>أعدّل حسب ملاحظاتك وأسلّم الملفات مع شرح الاستخدام.</span></li>
+  </ol>
+</section>
+
+<section id="work" class="proof">
+  <h2>أمثلة من أعمالي</h2>
+  <p class="intro">مشاريع حقيقية من دراستي وتجاربي السابقة.</p>
+  <div class="grid">
+    <div class="card"><h3>لوحات تفاعلية لقرارات الإدارة</h3><p>تحليل عائد الاستثمار ولوحة Power BI تساعد على اتخاذ القرار.</p><div class="tools">Power BI · Python</div></div>
+    <div class="card"><h3>ذكاء اصطناعي قابل للتفسير</h3><p>مشروع الماجستير: نظام يكتشف الحوادث التقنية ويشرح قراراته لغير المتخصصين.</p><div class="tools">Python · SHAP · NLP</div></div>
+    <div class="card"><h3>تحليل وتوقع الطلب على الكهرباء</h3><p>تحليل بيانات طويلة المدى وتوقعات مستقبلية مع توصيات عملية.</p><div class="tools">Power BI · DAX · Forecasting</div></div>
+    <div class="card"><h3>جمع البيانات وتحليل الأسواق</h3><p>سحب البيانات من الويب وتحليل الأسهم وبيانات استبيانات المطورين مع رسوم واضحة.</p><div class="tools">Python · Web Scraping · EDA</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>من أنا</h2>
+  <p class="about">أنا زياد الثبيتي، محلل بيانات وعالم بيانات من السعودية. درست الرياضيات ثم الماجستير في علوم البيانات والتحليلات وتخرجت الأول على دفعتي، وعملت في شركة عالمية في مجال علوم البيانات. أعمل بـ Python وSQL وPower BI وأهتم بأن تفهم أنت النتائج، فلا أسلّمك أرقاماً فقط بل شرحاً لما تعنيه وماذا تفعل بها.</p>
+</section>
+
+<section id="faq">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>كم تأخذ المدة؟</summary><p>تعتمد على حجم البيانات وتعقيد المطلوب. أحدد لك المدة بعد أن أطلع على وصف المشروع وقبل أن نبدأ.</p></details>
+  <details><summary>هل بياناتي آمنة؟</summary><p>أستخدم بياناتك لمشروعك فقط ولا أشاركها مع أحد، ويمكننا الاتفاق على ذلك كتابياً.</p></details>
+  <details><summary>كم تعديلاً مسموح؟</summary><p>نتفق على عدد جولات التعديل في الملخص المكتوب قبل البدء، حتى يكون النطاق واضحاً للطرفين.</p></details>
+  <details><summary>ماذا أحتاج لأبدأ؟</summary><p>وصف قصير للمشكلة، ونموذج من بياناتك إن أمكن، والموعد الذي تحتاج فيه النتيجة.</p></details>
+</section>
+
+<section id="contact" style="border-bottom:0">
+  <h2>ابدأ مشروعك</h2>
+  <p class="intro">انسخ الرسالة التالية واملأها وأرسلها إلى بريدي، وسأرد عليك بالخطوات.</p>
+  <div class="contact-box">
+    <div class="row"><span class="addr" id="addr">zalthobiyti@gmail.com</span><button class="btn" type="button" id="copyMail">نسخ البريد</button></div>
+    <div class="row"><span class="addr">+966 50 621 1295</span><a class="btn" href="https://wa.me/966506211295?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B2%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%8A%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA.%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%3A" target="_blank" rel="noopener">واتساب</a></div>
+    <pre id="tpl">مرحباً زياد،
+أحتاج: (لوحة Power BI / أتمتة تقرير / تحليل بيانات / نموذج تنبؤ)
+وصف المشكلة:
+نوع البيانات وحجمها التقريبي:
+الموعد المطلوب:</pre>
+    <button class="btn ghost" type="button" id="copyTpl">نسخ الرسالة</button>
+  </div>
+</section>
+<footer>زياد الثبيتي · السعودية</footer>
+</div>
+
+<script>
+function wire(id,src){
+  var b=document.getElementById(id),orig=b.textContent;
+  b.addEventListener('click',function(){
+    var el=document.getElementById(src),t=el.innerText||el.textContent;
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent=orig},1800)}
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done('حدد وانسخ')}
+    try{navigator.clipboard.writeText(t).then(function(){done('تم النسخ')},sel)}catch(e){sel()}
+  });
+}
+wire('copyMail','addr');wire('copyTpl','tpl');
+</script>
+
+</body>
+</html>
